@@ -33,11 +33,13 @@ Both Windows binaries are Cygwin builds and ship the runtime DLLs they need:
 
 ---
 
-## Bundled font
+## Bundled fonts
 
 | Component | License | Source |
 |---|---|---|
-| **Inter** | SIL Open Font License 1.1 | https://rsms.me/inter/ — full text shipped at `src/linkproven/resources/fonts/LICENSE.txt`. |
+| **Archivo** (app UI face and report face) | SIL Open Font License 1.1 | https://github.com/Omnibus-Type/Archivo — full text shipped at `src/linkproven/resources/fonts/Archivo-OFL.txt`. |
+| **JetBrains Mono** (app data face) | SIL Open Font License 1.1 | https://github.com/JetBrains/JetBrainsMono — full text shipped at `src/linkproven/resources/fonts/JetBrainsMono-OFL.txt`. |
+| **Inter** (still bundled; the app and reports use Archivo since 3.0.0) | SIL Open Font License 1.1 | https://rsms.me/inter/ — full text shipped at `src/linkproven/resources/fonts/LICENSE.txt`. |
 
 ---
 

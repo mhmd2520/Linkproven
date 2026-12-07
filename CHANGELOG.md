@@ -6,6 +6,82 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-07
+
+**Fibre Code: a redesigned Windows app.** The ten tabs become six steps in the
+order a test is done (Prepare, Plan, Configure, Run, Report, History), with
+Help & About beside them. Each step's page is rebuilt to its signed-off
+design. Nothing is measured or judged differently: sidecars stay at schema
+13, the control channel is unchanged, and the settings and the Reports folder
+carry over from 2.7.0.
+
+### Changed
+
+- **Six steps instead of ten tabs.** *Prepare* holds the readiness checks and
+  the Ping check, with the role, laptop readiness and appearance beside them.
+  *Plan* holds the campaign and its test points, and the record details that
+  were on Save Options. *Configure* is one column: cases, network, cable
+  validation, reference values and the report settings (formats, auto save,
+  folder, file name), with a live summary of the run. *Run* has a mode switch
+  for Sweep, Screen, Soak and Multi-Client. *Report* opens by itself when a
+  run ends: the verdict, the criteria, the files and the results and
+  validation charts. *History* compares saved sweeps.
+- **Run.** Click a port on the patch panel to include or skip a case. The
+  button reads *Run full sweep*, or *Run subset* when cases are skipped. The
+  live log is a drawer at the bottom. F5 runs and Esc stops in every mode.
+  Screen and Soak are pages of the Run step now, not separate windows.
+- **The Server page** puts Start / Stop / Restart in the header, shows the
+  Client's sweep as it runs, and keeps the event log in a drawer. The event
+  log reads in sentences ("Case 10 of 20 started · 600 B @ 90 Mb/s").
+- **Multi-Client** puts Run or Stop in the header and names the load and its
+  capacity verdict at the top. The default load is now 30 clients ×
+  20 Mb/s (was 30 Mb/s), which fits a 1 GbE network card.
+- **History** compares runs with one metric picker instead of ten chart
+  tabs. The chart's legend sits under the chart, not over the lines, and a
+  grid under it shows datagrams lost, newer run minus older.
+- **Look.** A new Light theme is the default, with Dark and System; Low light
+  is gone (a saved Low light opens as Dark). Archivo is used throughout, with
+  JetBrains Mono for data, in the app and the reports. Number fields are
+  drawn like text fields, with the unit at the right and no step arrows (the
+  Up and Down keys still step).
+- **Help and the first-boot tour** are rewritten for the six steps, with new
+  diagrams and screenshots. The guide is grouped as Start, The six steps,
+  Going deeper and Reference.
+- Every message, tooltip and status line that named a tab now names the step.
+- A run nobody judges (validation off, Loopback or TCP) counts its cases as
+  *done* and *failed* under the patch panel, on the Client and the Server,
+  never PASS.
+- History's *More filters* link shows how many folded filters are in use.
+- The profile and campaign pickers' arrow keys move only between profiles
+  and campaigns. They no longer run Import config… or New campaign….
+- The tick and the drop-down arrows are drawn from memory. The app no longer
+  writes them to the user's cache folder.
+
+### Fixed
+
+- A case the validation grid couldn't judge (loss not recorded) lit green
+  on the patch panel. It now lights amber, as on the timeline.
+- History read PASS for a run with cases that weren't evaluated. It now uses
+  the report's word: INCOMPLETE, MARGINAL, FAIL or PASS.
+- Report > Retest could start while a test was running, and a refused
+  Retest marked the next ordinary run as a retest.
+- The certificate button wrote from the run in memory, not the saved
+  record, so its record hash could disagree with the files. It now writes
+  from the saved record, through a temporary file, and refuses a folder
+  that is a link.
+- Report > Save report was offered for a session, where only the last test
+  point is still in memory.
+- The Reference strip's *Edit…* did nothing on the Run and Multi-Client
+  pages. It opens the Configure step.
+- After a profile Apply or a new run, the Report step could show one run's
+  verdict beside another run's charts. It now shows the charts only beside
+  the run that drew them.
+- Report > Open on a file that was moved or deleted did nothing. It now says
+  so, and the file's row reads *missing*.
+- Configure's summary card didn't change when a report format was ticked.
+- Header buttons could open as small windows of their own before the step
+  header took them.
+
 ## [2.7.0] - 2026-11-23
 
 Closes every open item from the 2026-11-22 security review, the control
@@ -2818,7 +2894,8 @@ this version — see the first entry.
   (the documented default), instead of also turning PDF and TXT on.
 - The Analysis Diff tab's hint banner is now readable on the Light theme.
 
-[Unreleased]: https://github.com/mhmd2520/Linkproven/compare/v2.7.0...HEAD
+[Unreleased]: https://github.com/mhmd2520/Linkproven/compare/v3.0.0...HEAD
+[3.0.0]: https://github.com/mhmd2520/Linkproven/releases/tag/v3.0.0
 [2.7.0]: https://github.com/mhmd2520/Linkproven/releases/tag/v2.7.0
 [2.6.1]: https://github.com/mhmd2520/Linkproven/releases/tag/v2.6.1
 [2.6.0]: https://github.com/mhmd2520/Linkproven/releases/tag/v2.6.0
