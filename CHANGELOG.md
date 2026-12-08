@@ -6,6 +6,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.2] - 2026-12-08
+
+### Fixed
+
+- **A new app icon shows without a sign-out.** Windows keeps an app's icon in
+  a cache by the app's path, and an update replaces LinkProven in the same
+  folder, so after 3.0.1 the desktop shortcut kept the old navy icon. The
+  installer now tells Windows to refresh its icons when it finishes, and the
+  app does the same the first time a new version starts, which covers
+  updates installed from inside the app.
+
 ## [3.0.1] - 2026-12-08
 
 ### Changed
@@ -2905,7 +2916,8 @@ this version — see the first entry.
   (the documented default), instead of also turning PDF and TXT on.
 - The Analysis Diff tab's hint banner is now readable on the Light theme.
 
-[Unreleased]: https://github.com/mhmd2520/Linkproven/compare/v3.0.1...HEAD
+[Unreleased]: https://github.com/mhmd2520/Linkproven/compare/v3.0.2...HEAD
+[3.0.2]: https://github.com/mhmd2520/Linkproven/releases/tag/v3.0.2
 [3.0.1]: https://github.com/mhmd2520/Linkproven/releases/tag/v3.0.1
 [3.0.0]: https://github.com/mhmd2520/Linkproven/releases/tag/v3.0.0
 [2.7.0]: https://github.com/mhmd2520/Linkproven/releases/tag/v2.7.0
