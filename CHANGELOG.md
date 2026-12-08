@@ -6,6 +6,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.1] - 2026-12-08
+
+### Changed
+
+- **A white app icon on Windows.** The `.exe`, the installer, the desktop and
+  Start-menu shortcuts, the taskbar and the title bar now show the logo on the
+  white tile, the same icon as the 3.0.0 iPhone and Android apps (it was the
+  navy tile). Windows may keep showing the old icon on an existing shortcut
+  until its icon cache refreshes: sign out and back in, or run
+  `ie4uinit.exe -show`.
+
 ## [3.0.0] - 2026-12-07
 
 **Fibre Code: a redesigned Windows app.** The ten tabs become six steps in the
@@ -2894,7 +2905,8 @@ this version — see the first entry.
   (the documented default), instead of also turning PDF and TXT on.
 - The Analysis Diff tab's hint banner is now readable on the Light theme.
 
-[Unreleased]: https://github.com/mhmd2520/Linkproven/compare/v3.0.0...HEAD
+[Unreleased]: https://github.com/mhmd2520/Linkproven/compare/v3.0.1...HEAD
+[3.0.1]: https://github.com/mhmd2520/Linkproven/releases/tag/v3.0.1
 [3.0.0]: https://github.com/mhmd2520/Linkproven/releases/tag/v3.0.0
 [2.7.0]: https://github.com/mhmd2520/Linkproven/releases/tag/v2.7.0
 [2.6.1]: https://github.com/mhmd2520/Linkproven/releases/tag/v2.6.1
