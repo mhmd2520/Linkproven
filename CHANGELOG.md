@@ -6,6 +6,78 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.1.1] - 2026-12-09
+
+### Fixed
+
+- **No more windows flashing around the launch splash.** While the app built
+  its main window behind the splash, about twenty small pieces of it (step
+  numbers, section notes, the readiness box, the portal line) opened as their
+  own windows for a moment. Now only the splash appears, then the app.
+- **No false "External IP change detected" after a restart.** Closing the app
+  puts the test adapter back on automatic (DHCP), as designed. The next launch
+  then reported that change as made outside LinkProven, and offered the Wi-Fi
+  address as the new IP. LinkProven now forgets the old address when it
+  reverts the adapter itself. The prompt also only ever offers the test
+  adapter's own address, never the Wi-Fi one.
+- **Both buttons on that prompt now show a result.** "Restore previous" used
+  to set the IP without a word, and the checks kept showing the old failure, so
+  it looked as if nothing had happened. "Keep new IP" gave no sign either. Each
+  button now shows a short confirmation and runs the checks again.
+- **Readiness box after a role switch.** Switching from Loopback to Client or
+  Server now shows the box and reads the laptop straight away.
+- **Prepare picks the right adapter everywhere.** The cable check, the
+  readiness read and Reset all use the adapter "Set the correct IP" changed,
+  so a docked laptop no longer checks its office NIC. The Wi-Fi fix turns off
+  the radio that holds an address. A custom IP is what the role warning judges.
+  Ping follows a role switch, and unticking the custom server address clears
+  it.
+- **Reset all settings also signs this PC out of the portal.** Before, runs
+  kept saving with portal upload quietly off. Uploaded runs stay in the portal.
+  Reset now re-enables only a Wi-Fi adapter LinkProven turned off.
+- **A lost case is reported once and never counted.** When the Client
+  vanished or the cable was pulled mid-case, the Server logged the error twice
+  ("case 1: case 1: …") and still counted the case as done.
+- **The app can no longer crash on close or role change** when a Server or
+  Multi-Client worker is slow to stop. The Client no longer spins a CPU core
+  while a message waits mid-case.
+- **History agrees with the report.** A stopped or partial run now reads
+  INCOMPLETE (not PASS). Datagram counts that were never recorded show as not
+  recorded, not "none lost". The diff pairs cases by payload and bandwidth, so
+  runs on different test plans compare the right cases.
+- **Report numbers.** The Report step's case table never prints 0.000 beside
+  a real loss, and its colours come from the reference verdict, never a green
+  the reference didn't give. Text reports keep their decimals ("10.00", not
+  "10"). Long names no longer overflow the PDF sign-off table. Re-issuing an
+  old report with damaged numbers works. Excel stores statistics as numbers.
+- **Configure keeps a profile exactly.** Apply and Save As used to round or
+  clamp some limits (a 0.004 % loss limit became 0.00 %). Save As now includes
+  a JSON edit made just before it. Repeated payloads or bandwidths, the same IP
+  for both laptops, and one port for both channels are refused. The summary
+  card names the picked profile. The Multi-Client server follows the profile
+  unless you type one.
+- **A one-off save folder stays one-off.** The save prompt's folder becomes
+  the default only when "Don't ask me" is ticked.
+- **Updates.** A failed in-app update is now reported at the next start. An
+  install folder with "%" in its name no longer breaks the update. An update
+  is refused, with a clear message, while a second LinkProven window is open
+  from the same folder (its locked files made the install fail half-way).
+- **Report step layout.** "Show the result charts" and "Show cable
+  validation" sit right under the cases again; only the opened panels span the
+  page below. Help, the first-run tour and the website show the 3.1.1 app, and
+  the demo runs now carry real datagram counts, so History's loss grid shows
+  numbers instead of "not recorded".
+- **Configure names the same criteria as Report.** Its summary said "judged on
+  5 criteria" while Report judged four; both now say "the four criteria".
+- **Look and feel.** Word spaces no longer vanish in bold labels ("UDPloss").
+  On Report, the result charts and cable validation span the page instead of
+  scrolling sideways, and the case table's headers fit. The validation matrix
+  follows the theme. Greyed IP fields are readable. Reference rows have room.
+  The role warning shows once on Prepare. The command palette names steps, not
+  old tab names. Smaller fixes: dialog text wraps, a History row no longer
+  shifts when ticked, "1 cable" no longer counts the empty-list note, and the
+  log preview ends in "…".
+
 ## [3.1.0] - 2026-12-09
 
 **Reports in Fibre Code Light.** Every saved document now matches the app's
@@ -2950,7 +3022,8 @@ this version — see the first entry.
   (the documented default), instead of also turning PDF and TXT on.
 - The Analysis Diff tab's hint banner is now readable on the Light theme.
 
-[Unreleased]: https://github.com/mhmd2520/Linkproven/compare/v3.1.0...HEAD
+[Unreleased]: https://github.com/mhmd2520/Linkproven/compare/v3.1.1...HEAD
+[3.1.1]: https://github.com/mhmd2520/Linkproven/compare/v3.1.0...v3.1.1
 [3.1.0]: https://github.com/mhmd2520/Linkproven/releases/tag/v3.1.0
 [3.0.2]: https://github.com/mhmd2520/Linkproven/releases/tag/v3.0.2
 [3.0.1]: https://github.com/mhmd2520/Linkproven/releases/tag/v3.0.1
