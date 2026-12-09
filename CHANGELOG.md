@@ -6,6 +6,44 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.1.2] - 2026-12-10
+
+### Fixed
+
+- **A rare crash while the app is busy in the background.** Python's memory
+  clean-up could run on a background thread (the Prepare checks, a report
+  save) and free part of the window there, which Windows reports as a crash.
+  Clean-up now runs only on the window's own thread.
+- **A saved case subset no longer leaves Run greyed out.** A subset saved on a
+  bigger plan (say cases 15-20 of 20) that outlived a smaller one (10 cases)
+  picked no case at all, with no reason given. The Run page now keeps the
+  cases the plan still has, or runs every case when none are left, and the
+  status line says which saved cases were dropped.
+- **A finished run always reaches you.** If the Report step failed to show a
+  finished run, the app still moved to Report, which then showed nothing. Now
+  the Run page keeps the front and slides in its summary sheet instead.
+- **A test-point session you chose not to save can be saved later.** Report
+  now offers Save report for a finished session too, and it saves the whole
+  session (before, a skipped session could not be saved at all).
+- **Tooltips show names exactly as written.** A test point, campaign, photo
+  caption, the Server's error message or a saved report's field that held
+  something like `<b>` was drawn as formatting in its tooltip. Tooltips with
+  such text now show it as typed: in Plan, History, the Run page's case
+  details, the readiness checks and the collapsed warning chip.
+
+### Changed
+
+- **The Run step on Loopback says what Loopback is.** It used to read "The
+  Client drives every case; the Server follows over the control channel",
+  which describes two laptops. On Loopback it now reads "Loopback: both ends
+  run on this PC over 127.0.0.1, a trial of the whole sweep. No cable is
+  judged."
+- The demo runs (History's demo data, Help and the website's screenshots) are
+  named after the time they were recorded, so a demo run's name and date agree.
+- Engineering, no visible change: the Run page's case selection is a plain
+  model instead of a hidden table; finished runs reach Report through a
+  signal; step headers own their buttons; the steps are looked up by name.
+
 ## [3.1.1] - 2026-12-09
 
 ### Fixed
@@ -3022,7 +3060,8 @@ this version — see the first entry.
   (the documented default), instead of also turning PDF and TXT on.
 - The Analysis Diff tab's hint banner is now readable on the Light theme.
 
-[Unreleased]: https://github.com/mhmd2520/Linkproven/compare/v3.1.1...HEAD
+[Unreleased]: https://github.com/mhmd2520/Linkproven/compare/v3.1.2...HEAD
+[3.1.2]: https://github.com/mhmd2520/Linkproven/compare/v3.1.1...v3.1.2
 [3.1.1]: https://github.com/mhmd2520/Linkproven/compare/v3.1.0...v3.1.1
 [3.1.0]: https://github.com/mhmd2520/Linkproven/releases/tag/v3.1.0
 [3.0.2]: https://github.com/mhmd2520/Linkproven/releases/tag/v3.0.2
