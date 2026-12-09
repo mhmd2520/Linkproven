@@ -6,6 +6,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-09
+
+**Reports in Fibre Code Light.** Every saved document now matches the app's
+Light theme: Word, PDF, Excel, the chart images, certificates, History
+comparison reports and Multi-Client reports. Nothing is measured or judged
+differently, and sidecars stay at schema 13.
+
+### Changed
+
+- **One light palette, taken from the app.** Report colours now come from the
+  same Fibre Code tokens as the app's Light theme, so the two cannot drift
+  apart. The old navy and cyan are gone. Body text and headings use the app's
+  ink, the wordmark reads "Link" in ink and "Proven" in the accent blue, as in
+  the app, and links use the accent.
+- **Light table headers.** Header rows are pale grey with dark bold text and
+  a blue line underneath, in every format (they were solid navy with white
+  text). Pass, repeat and fail rows use the app's verdict colours as pale fills
+  that still read in a greyscale print.
+- **Light figures.** The case matrix, the lost-datagrams-per-second strip and
+  the optional insight charts are drawn on the app's light chart panel instead
+  of dark navy. The appendix charts use the accent blue and the report
+  typeface (Archivo), and number cases 1, 2, 3 rather than 2.5, 5.0, 7.5.
+- **The app icon in the report header.** The header shows the app icon's
+  shaded pulse and dots (without its rounded tile), the same artwork as the
+  app, the site and the phone apps; it was the older flat line. In PDFs it
+  is drawn as vector shapes, so it stays sharp at any zoom (a picture of it
+  looked jagged when a viewer showed the page small).
+- **A sharper app icon at small sizes.** In the taskbar, the title bar and
+  small desktop icons (16 to 64 px), the tile's edges and the pulse line now
+  sit on whole pixels; before, each edge fell between two pixel rows and
+  blurred into a soft band, so the icon looked fuzzy beside crisp ones.
+- **History comparison reports** use the same palette and typeface; they still
+  carried an older navy and Word's built-in table style.
+
 ## [3.0.2] - 2026-12-08
 
 ### Fixed
@@ -2916,7 +2950,8 @@ this version — see the first entry.
   (the documented default), instead of also turning PDF and TXT on.
 - The Analysis Diff tab's hint banner is now readable on the Light theme.
 
-[Unreleased]: https://github.com/mhmd2520/Linkproven/compare/v3.0.2...HEAD
+[Unreleased]: https://github.com/mhmd2520/Linkproven/compare/v3.1.0...HEAD
+[3.1.0]: https://github.com/mhmd2520/Linkproven/releases/tag/v3.1.0
 [3.0.2]: https://github.com/mhmd2520/Linkproven/releases/tag/v3.0.2
 [3.0.1]: https://github.com/mhmd2520/Linkproven/releases/tag/v3.0.1
 [3.0.0]: https://github.com/mhmd2520/Linkproven/releases/tag/v3.0.0
