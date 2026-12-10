@@ -6,6 +6,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.1.4] - 2026-12-10
+
+### Fixed
+
+- **No small window during the launch splash.** In the installed app a small
+  empty "LinkProven" window appeared for about a second while the splash was
+  on screen, then vanished as the app opened. It was the portal's
+  "Create account…" and "Forgot password?" buttons, shown before they were
+  placed in their row. A test now builds the window with the cloud as the
+  installed app has it.
+
 ## [3.1.3] - 2026-12-10
 
 ### Fixed
@@ -3113,7 +3124,9 @@ this version — see the first entry.
   (the documented default), instead of also turning PDF and TXT on.
 - The Analysis Diff tab's hint banner is now readable on the Light theme.
 
-[Unreleased]: https://github.com/mhmd2520/Linkproven/compare/v3.1.2...HEAD
+[Unreleased]: https://github.com/mhmd2520/Linkproven/compare/v3.1.4...HEAD
+[3.1.4]: https://github.com/mhmd2520/Linkproven/compare/v3.1.3...v3.1.4
+[3.1.3]: https://github.com/mhmd2520/Linkproven/compare/v3.1.2...v3.1.3
 [3.1.2]: https://github.com/mhmd2520/Linkproven/compare/v3.1.1...v3.1.2
 [3.1.1]: https://github.com/mhmd2520/Linkproven/compare/v3.1.0...v3.1.1
 [3.1.0]: https://github.com/mhmd2520/Linkproven/releases/tag/v3.1.0
