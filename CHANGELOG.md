@@ -6,6 +6,59 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.1.3] - 2026-12-10
+
+### Fixed
+
+- **Memory clean-up keeps up in long sessions.** 3.1.2 moved clean-up to the
+  window's thread, but on the Python the app ships with it never reached the
+  oldest objects, so a page rebuilt after a role switch or a Configure Apply
+  stayed in memory until the app closed. A report save no longer runs a
+  clean-up on its background thread either.
+- **A custom IP set on Prepare is the one the test uses.** "Use a custom IP
+  configuration" passed the checks and set the address, but the Server still
+  listened on, and the Client still sent from, the profile's address.
+- **Configure shows the limits reports are judged by.** After a restart the
+  armed reference values (and the Multi-Client values) were in force but
+  Configure showed the defaults, and the next Apply cleared them silently.
+- **Only one LinkProven at a time.** A second window could turn Wi-Fi back on,
+  or reset the test adapter to DHCP, under a running sweep. It now says
+  LinkProven is already open.
+- **A case with no datagrams received reads "not recorded".** When the Server
+  counted nothing (UDP blocked, a stalled link) reports showed 0.000 % loss
+  and 0.000 ms jitter; the live view already said not recorded.
+- **Stopping a sweep is not a failure.** The case your Stop cut short lit red,
+  played the loss sound and counted as failed; it is now left out, as the
+  report does. In Loopback a Stop at a case boundary no longer runs that case
+  to the end first.
+- **No green light without a verdict.** With nobody judging (Loopback,
+  validation off, TCP) a finished case lit the PASS green; it now shows a blue
+  "done" light. History reads INCOMPLETE, not PASS, for a session whose test
+  point ran nothing, and Prepare's Loopback IP row reads SKIP.
+- **The Server screen notices a lost Client.** A Client gone mid-sweep left
+  the case "running" and the page titled "not listening".
+- **History:** "Only runs with failed cases" keeps runs that failed cable
+  validation; loss figures come from the datagram counts, as in reports; a
+  file with a time zone in its start time no longer breaks the comparison
+  export; Verify refuses a hostile file cleanly; closing the app or the demo
+  can't hang on a slow network folder.
+- **Saving from the Report step** into a one-off folder no longer makes that
+  folder the default (the Run page's rule since 3.1.1).
+- **Profiles:** subnet masks must be a real mask (/1 to /30) and addresses
+  IPv4; the control port can't be 5201, the port a sweep's iperf3 always
+  uses; fping options are range-checked; changing the payloads or bandwidths
+  clears the saved case subset instead of quietly re-mapping it.
+- **Prepare:** "Set the correct IP" works on the same adapter as the cable
+  check; the getting-started checklist updates when the checks finish; the
+  mismatch banner and the Wi-Fi row name the right places and buttons.
+- **Cloud:** runs queued under another account no longer show as waiting to
+  upload.
+- **Look and wording:** units keep their case in headings ("Mb/s", not
+  "MB/S"); the segment and template dialogs no longer clip at small sizes;
+  the segment tally never pairs a tick with FAIL; Multi-Client's chip says
+  "CAPACITY OK"; Plan's table rule runs under the Status column; the old
+  "Single-Client" name is gone from the app and Help.
+
 ## [3.1.2] - 2026-12-10
 
 ### Fixed
