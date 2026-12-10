@@ -6,6 +6,42 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.1.5] - 2026-12-10
+
+The stable release: every bug known at release time is fixed.
+
+### Fixed
+
+- **PDF reports draw text in any script.** A name, site or note typed in
+  Arabic, Hebrew, Cyrillic, Greek, Chinese, Japanese or Korean, and an
+  adapter name from a localised Windows, came out of a PDF as empty boxes.
+  Arabic is now joined and reads right to left, a long right-to-left value
+  wraps in the right line order, and symbols (✓ ⚠ ▲ Σ) draw. The ▲ in the
+  figure caption had been a box in every PDF. Word, Excel and text reports
+  were never affected.
+- **A profile's control port is the one Prepare opens and checks.** The
+  firewall check, its "Open" fix and the Linux server script all used 5202
+  whatever port the profile set, so a custom port passed the check but was
+  blocked. A rule for a custom port is also removed by Reset all settings.
+- **"Keep new IP" keeps it.** When this PC's address changed outside
+  LinkProven, choosing to keep the new one did nothing, and the next check
+  flagged it again. Keep now saves it as this PC's custom IP configuration;
+  the buttons name both addresses.
+- **A profile's report settings are used.** Applying a profile ignored its
+  report section (formats, file name pattern, folder), and Save As wrote the
+  defaults instead of the settings in use. A report folder that is not safe
+  to write to is refused, as on the Report step.
+- **The custom subnet refuses unusable masks.** 0.0.0.0 and 255.255.255.255
+  passed Prepare's field and only failed when the address was set.
+- **The Server's event log names each finished case.** A "case done" line
+  showed the raw case label; it now reads "600 B @ 90 Mb/s" like the rest.
+- **One spelling for the unit: Mb/s.** Charts, tables, reports and Help mixed
+  "Mbps" and "Mb/s". Excel sheet names keep "Mbps" (Excel forbids "/").
+
+### Removed
+
+- An unused role-picker dialog left over from before the Prepare step.
+
 ## [3.1.4] - 2026-12-10
 
 ### Fixed
@@ -3124,7 +3160,8 @@ this version — see the first entry.
   (the documented default), instead of also turning PDF and TXT on.
 - The Analysis Diff tab's hint banner is now readable on the Light theme.
 
-[Unreleased]: https://github.com/mhmd2520/Linkproven/compare/v3.1.4...HEAD
+[Unreleased]: https://github.com/mhmd2520/Linkproven/compare/v3.1.5...HEAD
+[3.1.5]: https://github.com/mhmd2520/Linkproven/compare/v3.1.4...v3.1.5
 [3.1.4]: https://github.com/mhmd2520/Linkproven/compare/v3.1.3...v3.1.4
 [3.1.3]: https://github.com/mhmd2520/Linkproven/compare/v3.1.2...v3.1.3
 [3.1.2]: https://github.com/mhmd2520/Linkproven/compare/v3.1.1...v3.1.2

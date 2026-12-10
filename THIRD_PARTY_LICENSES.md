@@ -40,6 +40,7 @@ Both Windows binaries are Cygwin builds and ship the runtime DLLs they need:
 | **Archivo** (app UI face and report face) | SIL Open Font License 1.1 | https://github.com/Omnibus-Type/Archivo — full text shipped at `src/linkproven/resources/fonts/Archivo-OFL.txt`. |
 | **JetBrains Mono** (app data face) | SIL Open Font License 1.1 | https://github.com/JetBrains/JetBrainsMono — full text shipped at `src/linkproven/resources/fonts/JetBrainsMono-OFL.txt`. |
 | **Inter** (still bundled; the app and reports use Archivo since 3.0.0) | SIL Open Font License 1.1 | https://rsms.me/inter/ — full text shipped at `src/linkproven/resources/fonts/LICENSE.txt`. |
+| **Noto Sans, Noto Sans Arabic, Noto Sans Hebrew, Noto Sans Symbols 2, Noto Sans Math** (PDF fallback faces since 3.1.5: text Archivo has no glyphs for) | SIL Open Font License 1.1 | https://notofonts.github.io/ — full text shipped at `src/linkproven/resources/fonts/Noto-OFL.txt`. Chinese, Japanese and Korean text uses the Windows fonts already on the PC; none is bundled. |
 
 ---
 
@@ -55,6 +56,8 @@ Both Windows binaries are Cygwin builds and ship the runtime DLLs they need:
 | **pydantic** | MIT | Config validation. |
 | **psutil** | BSD 3-Clause | Network-adapter enumeration. |
 | **tabulate** | MIT | Plain-text table formatting. |
+| **arabic-reshaper** | MIT | Joins Arabic letters for PDF reports (3.1.5). |
+| **python-bidi** | LGPL v3 | Puts right-to-left text in display order for PDF reports (3.1.5). Shipped as its own replaceable module (`bidi`), like Qt. |
 
 ---
 
@@ -65,10 +68,11 @@ Both Windows binaries are Cygwin builds and ship the runtime DLLs they need:
 ## Corresponding-source offer (LGPL / Cygwin components)
 
 LinkProven redistributes, **unmodified**, the Cygwin runtime DLLs
-(`cygwin1.dll`, `cygz.dll`, `cygcrypto-3.dll`) and the Qt 6 / PySide6 libraries.
+(`cygwin1.dll`, `cygz.dll`, `cygcrypto-3.dll`), the Qt 6 / PySide6 libraries and
+python-bidi.
 The complete corresponding source code for these is available from their
 upstream projects — Cygwin: <https://cygwin.com/> and the Cygwin source mirror;
-Qt: <https://download.qt.io/>. You may also obtain the corresponding source for
+Qt: <https://download.qt.io/>; python-bidi: <https://github.com/MeirKriheli/python-bidi>. You may also obtain the corresponding source for
 any LGPL/GPL component shipped with a given LinkProven build from the project
 author (<https://www.mhmd2520.com>) on request for three years from the date you
 received that build. Qt/PySide6 is dynamically linked, so the LGPL relinking
